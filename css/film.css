@@ -1,0 +1,70 @@
+/* ENSALA cinematic overlay. Shared by the live website intro and the capture page.
+   Units: --u = 1% of the film height (floored so text stays readable on phones), --w = 1% of its width.
+   Brand (DESIGN.md): Reem Kufi for headlines, Plex for text, Aref Ruqaa only for the human decision,
+   paper-white text on ink scrims (never glow behind text), one tangerine point on the seam. */
+.film { position: relative; overflow: hidden; background: #05080d; --u: 10.8px; --w: 19.2px; --tan: #F26B1D; --tant: #FF9A5C; --paper: #EEF0EC; --steel: #93A9BF; --ink: 10, 18, 29; contain: strict; }
+.film__gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.film__overlay { position: absolute; inset: 0; pointer-events: none; font-family: "Plex", "IBM Plex Sans Arabic", system-ui, sans-serif; color: var(--paper); direction: rtl; }
+.film .cap { position: absolute; will-change: opacity, transform; }
+.film .cap > * { will-change: opacity, transform, clip-path; }
+
+/* narrative captions: centred lower third on a flat ink band (no text glow) */
+.film .cap-center { inset: auto 0 calc(var(--u) * 10) 0; text-align: center; padding: 0 6%; }
+.film .cap-center::before { content: ""; position: absolute; inset: calc(var(--u) * -10) -10% calc(var(--u) * -10); background: linear-gradient(to bottom, rgba(var(--ink), 0), rgba(var(--ink), .82) 38%, rgba(var(--ink), .82) 70%, rgba(var(--ink), 0)); z-index: -1; }
+.film .cap-center .t { font-family: "Reem Kufi", "Plex", sans-serif; font-weight: 700; font-size: calc(var(--u) * 6.2); line-height: 1.25; }
+.film .cap-center .s { margin-top: calc(var(--u) * 1.2); font-weight: 400; font-size: calc(var(--u) * 2.8); color: #D5DCE3; }
+
+/* service captions: the human side of the seam. Kufi title, plain text, then the decision in Ruqaa on the seam. */
+.film .cap-service { top: calc(var(--u) * 8); right: calc(var(--w) * 6); width: min(calc(var(--w) * 46), calc(var(--u) * 86)); padding-right: calc(var(--u) * 3.4); }
+.film .cap-service::before { content: ""; position: absolute; inset: calc(var(--u) * -8) calc(var(--w) * -7) calc(var(--u) * -6) calc(var(--w) * -8); background: linear-gradient(to left, rgba(var(--ink), .9), rgba(var(--ink), .8) 55%, rgba(var(--ink), 0)); z-index: -1; }
+.film .cap-service .seam { position: absolute; right: 0; top: calc(var(--u) * .4); bottom: calc(var(--u) * .4); width: 1px; background: rgba(238, 240, 236, .5); transform-origin: 50% 0; }
+.film .cap-service .seam i { position: absolute; right: 0; top: var(--pt, 78%); width: calc(var(--u) * 1.5); height: calc(var(--u) * 1.5); border-radius: 50%; background: var(--tan); transform: translate(50%, -50%) scale(0); }
+.film .num { display: flex; align-items: center; gap: calc(var(--u) * 1.1); direction: ltr; justify-content: flex-end; font-weight: 600; font-size: calc(var(--u) * 1.8); letter-spacing: .14em; color: var(--steel); }
+.film .num span { color: var(--paper); } .film .num i { width: calc(var(--u) * 4); height: 1px; background: rgba(147, 169, 191, .6); }
+.film .cap-service .num { flex-direction: row-reverse; justify-content: flex-start; }
+.film .cap-service .t { margin-top: calc(var(--u) * 1.4); font-family: "Reem Kufi", "Plex", sans-serif; font-weight: 700; font-size: calc(var(--u) * 6.4); line-height: 1.18; }
+.film .cap-service .s { margin-top: calc(var(--u) * 1.4); font-weight: 400; font-size: calc(var(--u) * 2.7); line-height: 1.55; color: #D5DCE3; max-width: 30em; }
+.film .cap-service .h { margin-top: calc(var(--u) * 2.6); font-family: "Aref Ruqaa", serif; font-weight: 700; font-size: calc(var(--u) * 4.4); line-height: 1.2; color: var(--tant); }
+.film .cap-service .n { margin-top: calc(var(--u) * .6); font-weight: 400; font-size: calc(var(--u) * 2.3); line-height: 1.5; color: #C3CCD5; max-width: 32em; }
+
+/* 15s service flashes */
+.film .cap-flash { inset: auto 0 calc(var(--u) * 10) 0; text-align: center; }
+.film .cap-flash::before { content: ""; position: absolute; inset: calc(var(--u) * -7) 0 calc(var(--u) * -8); background: linear-gradient(to bottom, rgba(var(--ink), 0), rgba(var(--ink), .82) 50%, rgba(var(--ink), 0)); z-index: -1; }
+.film .cap-flash .num { justify-content: center; flex-direction: row-reverse; }
+.film .cap-flash .t { margin-top: calc(var(--u) * 1); font-family: "Reem Kufi", "Plex", sans-serif; font-weight: 700; font-size: calc(var(--u) * 6.6); }
+
+/* logo reveal: wordmark and the Arabic name, as drawn in brand/ */
+.film .cap-brand { left: 0; right: 0; text-align: center; }
+.film .cap-brand .wm { height: calc(var(--u) * 5.6); display: block; margin: 0 auto; }
+.film .cap-brand .ar { height: calc(var(--u) * 9); display: block; margin: calc(var(--u) * 1.8) auto 0; }
+
+/* finale */
+.film .cap-final { inset: 0; }
+.film .cap-final .shade { position: absolute; inset: 48% 0 0 0; background: linear-gradient(to bottom, rgba(var(--ink), 0), rgba(var(--ink), .9) 40%, rgba(var(--ink), .96)); }
+.film .cap-final .wm { position: absolute; left: 50%; top: 64%; height: calc(var(--u) * 5.2); translate: -50% 0; }
+.film .cap-final .tag { position: absolute; left: 0; right: 0; top: 73.5%; text-align: center; font-family: "Reem Kufi", "Plex", sans-serif; font-weight: 700; font-size: calc(var(--u) * 5.4); padding: 0 5%; }
+.film .cap-final .cta { position: absolute; left: 0; right: 0; top: 85.5%; text-align: center; }
+.film .cap-final .cta span { display: inline-flex; align-items: center; gap: calc(var(--u) * 1.4); padding: calc(var(--u) * 1.4) calc(var(--u) * 3.6); border-radius: 999px; background: var(--paper); color: #0F1B2A; font-weight: 600; font-size: calc(var(--u) * 2.6); }
+.film .cap-final .cta i { width: calc(var(--u) * 1.1); height: calc(var(--u) * 1.1); border-radius: 50%; background: var(--tan); }
+
+/* labels pinned to 3D positions: quiet ink tags with a steel point, one tangerine for the accent */
+.film .lbl { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: calc(var(--u) * .8); white-space: nowrap; padding: calc(var(--u) * .6) calc(var(--u) * 1.5); border-radius: calc(var(--u) * .5);
+  background: rgba(var(--ink), .88); border: 1px solid rgba(147, 169, 191, .45); font-weight: 600; font-size: calc(var(--u) * 2); color: var(--paper); }
+.film .lbl i { width: calc(var(--u) * .8); height: calc(var(--u) * .8); border-radius: 50%; background: var(--steel); }
+.film .lbl.acc i { background: var(--tan); }
+
+/* tall screens (phones held upright): captions get the full width, sizes keyed to height stay smaller */
+.film.portrait .cap-service { top: calc(var(--u) * 5.5); right: 6%; width: 86%; }
+.film.portrait .cap-service::before { inset: calc(var(--u) * -7) -10% calc(var(--u) * -6) -10%; background: linear-gradient(to bottom, rgba(var(--ink), .92), rgba(var(--ink), .8) 70%, rgba(var(--ink), 0)); }
+.film.portrait .cap-service .t { font-size: calc(var(--u) * 3.6); } .film.portrait .cap-service .s { font-size: calc(var(--u) * 2.1); }
+.film.portrait .cap-service .h { font-size: calc(var(--u) * 3); margin-top: calc(var(--u) * 1.8); } .film.portrait .cap-service .n { font-size: calc(var(--u) * 1.8); }
+.film.portrait .num { font-size: calc(var(--u) * 1.5); }
+.film.portrait .cap-center .t { font-size: calc(var(--u) * 3.6); } .film.portrait .cap-center .s { font-size: calc(var(--u) * 2.1); }
+.film.portrait .cap-flash .t { font-size: calc(var(--u) * 3.8); }
+.film.portrait .cap-brand .wm { height: calc(var(--u) * 3.2); } .film.portrait .cap-brand .ar { height: calc(var(--u) * 5); }
+.film.portrait .cap-final .wm { height: calc(var(--u) * 3); top: 63%; } .film.portrait .cap-final .tag { font-size: calc(var(--u) * 3.2); top: 70%; }
+.film.portrait .cap-final .cta { top: 79%; } .film.portrait .cap-final .cta span { font-size: calc(var(--u) * 1.9); }
+.film.portrait .lbl { font-size: calc(var(--u) * 1.5); }
+
+/* very wide, short screens: keep the service block from crowding the frame */
+.film.squat .cap-service { width: calc(var(--w) * 38); }

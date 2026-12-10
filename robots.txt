@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://omarlord2025.github.io/ensala-site/sitemap.xml
