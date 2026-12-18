@@ -414,7 +414,7 @@ body.intro-open { overflow: hidden; }
 .scrub .w { transition: none; }
 .motion .scrub .w { opacity: .16; }
 
-/* the film band: five scenes on one track. Pinned and moved by scroll on wide screens; a swipe row on phones. */
+/* the film band: six scenes on one track. Pinned and moved by scroll on wide screens; a swipe row on phones. */
 .reel__track { grid-column: 1 / 13; grid-row: 2; display: flex; gap: var(--gt); list-style: none; margin: 0; padding: 0; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .reel__track::-webkit-scrollbar { display: none; }
 .reel__card { flex: 0 0 min(34vw, 560px); scroll-snap-align: start; }
