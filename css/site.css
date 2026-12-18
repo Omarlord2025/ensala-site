@@ -340,8 +340,9 @@ main { padding-top: var(--hdr); }
 .intro__enter:hover { color: var(--paper); text-decoration-color: var(--tan); }
 .player { position: absolute; inset: 0; background: #000; }
 .player[hidden] { display: none; }
-.player__film { position: absolute; inset: 0; width: 100%; height: 100%; }
-.player video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; }
+/* fill the screen when its shape is close to the film's; otherwise show the whole frame on ink, so no caption is ever cut */
+.player video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #0f1b2a; }
+@media (min-aspect-ratio: 16/10) and (max-aspect-ratio: 2/1), (min-aspect-ratio: 1/2) and (max-aspect-ratio: 3/5) and (max-width: 820px) { .player video { object-fit: cover; } }
 .player__loading { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; color: var(--steel); pointer-events: none; transition: opacity .3s; }
 .player__loading.is-done { opacity: 0; }
 .player__loading { background: radial-gradient(60% 60% at 50% 45%, #16263a 0%, #0a121d 70%); transition: opacity .6s var(--ease), scale .8s var(--ease); }
@@ -379,13 +380,15 @@ main { padding-top: var(--hdr); }
 @keyframes ld-pt { 0%, 30% { opacity: 0; transform: translateY(-80px) scale(.4); } 50% { opacity: 1; transform: translateY(0) scale(1); } 80% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(0) scale(1); } }
 @media (prefers-reduced-motion: reduce) { .ld *, .ld *::after { animation: none !important; } .ld__e i, .ld__pt { opacity: 1; transform: none; } }
 @keyframes breathe { 50% { scale: 1.6; opacity: .6; } }
-.player__bar { position: absolute; inset: auto 0 0 0; display: flex; align-items: center; gap: 14px; padding: 16px clamp(14px, 3vw, 32px) max(16px, env(safe-area-inset-bottom)); background: linear-gradient(transparent, rgba(0, 0, 0, .6)); }
+.player__bar { position: absolute; inset: auto 0 0 0; display: flex; align-items: center; gap: 14px; padding: 16px clamp(14px, 3vw, 32px) max(16px, env(safe-area-inset-bottom)); }
 .pbtn { display: inline-flex; align-items: center; gap: .5em; min-height: 44px; padding: .5em 1.1em; border-radius: 999px; border: 1px solid rgba(238, 240, 236, .5); background: rgba(15, 27, 42, .7); color: var(--paper); cursor: pointer; font: 600 .95rem var(--text); }
 .pbtn:hover { border-color: var(--paper); }
 .pbtn svg { width: 1.3em; height: 1.3em; }
 .pbtn .i-on { display: none; } .pbtn[aria-pressed="true"] .i-on { display: block; } .pbtn[aria-pressed="true"] .i-off { display: none; }
 .pbtn--skip { background: var(--paper); color: var(--ink); border-color: var(--paper); }
-.player__progress { flex: 1; height: 2px; background: rgba(238, 240, 236, .25); overflow: hidden; }
+/* the film moves between paper and night, so the bar has to read on both */
+.player__bar .pbtn:not(:hover) { background: var(--ink); color: var(--paper); border-color: rgba(147, 169, 191, .6); }
+.player__progress { flex: 1; height: 4px; border-radius: 4px; background: rgba(147, 169, 191, .5); overflow: hidden; }
 .player__progress i { display: block; height: 100%; width: 0; background: var(--tan); }
 body.intro-open { overflow: hidden; }
 

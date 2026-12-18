@@ -10,8 +10,7 @@
 <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/reem-kufi-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=mxt0pvjm">
-<link rel="stylesheet" href="css/film.css">
+<link rel="stylesheet" href="css/site.css?v=mxt7ebv3">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_EG">
 <meta property="og:site_name" content="ENSALA إنسالة">
@@ -31,7 +30,7 @@
   <div class="intro__gate" id="gate">
     <svg class="mk intro__mark" viewBox="0 0 100 100" aria-hidden="true"><path class="mk__e" d="M12 14H68V32H32V41H60V59H32V68H68V86H12Z"/><circle class="mk__p" cx="80" cy="50" r="9"/></svg>
     <h2 class="intro__title" id="intro-title">فيلم تعريفي قصير عن ENSALA</h2>
-    <p class="intro__sub">يُرسم الفيلم على جهازك الآن. اختر المدة، ثم اختر الصوت.</p>
+    <p class="intro__sub">اختر المدة، ثم اختر الصوت.</p>
     <div class="seg" role="radiogroup" aria-label="مدة الفيلم">
       <button type="button" role="radio" aria-checked="true" data-cut="60">الفيلم الكامل <span>60 ثانية</span></button>
       <button type="button" role="radio" aria-checked="false" data-cut="15">النسخة القصيرة <span>15 ثانية</span></button>
@@ -43,7 +42,6 @@
     <button type="button" class="intro__enter" data-enter>الدخول إلى الموقع مباشرة</button>
   </div>
   <div class="player" id="player" hidden>
-    <div class="player__film" id="filmHost"></div>
     <video id="film" playsinline preload="none" disablepictureinpicture hidden></video>
     <div class="player__loading" id="loading" aria-live="polite">
       <div class="ld" aria-hidden="true">
@@ -91,7 +89,7 @@
     </div>
     <figure class="hero__m panel" id="heroPanel">
       <div class="hero__media"><video class="hero__v" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="media/loop-hero.mp4"></video>
-      <picture><source type="image/webp" srcset="media/stills/hero-960.webp 960w, media/stills/hero-1600.webp 1600w" sizes="(max-width: 820px) 100vw, 42vw"><img src="media/stills/hero.jpg" alt="حرف E من شعار ENSALA في قلب شبكة تربط خدمات الشركة" width="1600" height="900" fetchpriority="high" decoding="async"></picture></div>
+      <picture><source type="image/webp" srcset="media/stills/hero-960.webp 960w, media/stills/hero-1600.webp 1600w" sizes="(max-width: 820px) 100vw, 42vw"><img src="media/stills/hero.jpg" alt="مجسم على شكل حرف E يحمل خدمات ENSALA الست على طريق واحد، وبجانبه كرة برتقالية" width="1600" height="900" fetchpriority="high" decoding="async"></picture></div>
       <figcaption>الحسابات والمبيعات والمخازن والعملاء في نظام واحد.</figcaption>
     </figure>
     <p class="hero__meta">دمياط الجديدة، مصر</p>
@@ -189,22 +187,22 @@
   <section class="reel" id="reel" aria-labelledby="film-t">
     <div class="reel__h">
       <h2 id="film-t" class="xl">شاهد الشركة كلها في دقيقة</h2>
-      <p>فيلم من 60 ثانية، أو نسخة من 15 ثانية، يُرسم على جهازك مباشرة. تختار الصوت قبل أن يبدأ.</p>
+      <p>فيلم من 60 ثانية، أو نسخة من 15 ثانية. تختار الصوت قبل أن يبدأ.</p>
       <button type="button" class="btn btn--light" data-open-intro><span>شاهد الفيلم التعريفي</span></button>
     </div>
     <ol class="reel__track" aria-label="الخدمات الست">
       <li class="reel__card"><figure>
-        <button type="button" class="reel__open" data-view="0" aria-label="عرض نظام إدارة الأعمال بحجم كبير"><div class="reel__media has-loop"><picture><source type="image/webp" srcset="media/stills/erp-960.webp 960w, media/stills/erp-1600.webp 1600w" sizes="(max-width: 820px) 84vw, 44vw"><img src="media/stills/erp.jpg" alt="نظام إدارة الأعمال: وحدات نظام إدارة الأعمال متصلة بخادم مركزي" width="1600" height="900" loading="lazy" decoding="async"></picture><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="media/loop-erp.mp4"></video></div><span class="reel__zoom" aria-hidden="true">عرض</span></button>
+        <button type="button" class="reel__open" data-view="0" aria-label="عرض نظام إدارة الأعمال بحجم كبير"><div class="reel__media has-loop"><picture><source type="image/webp" srcset="media/stills/erp-960.webp 960w, media/stills/erp-1600.webp 1600w" sizes="(max-width: 820px) 84vw, 44vw"><img src="media/stills/erp.jpg" alt="نظام إدارة الأعمال: مبنى شركة من ثلاثة طوابق، في كل غرفة قسم: المبيعات والحسابات والمخازن والمشتريات والتصنيع والموارد البشرية" width="1600" height="900" loading="lazy" decoding="async"></picture><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="media/loop-erp.mp4"></video></div><span class="reel__zoom" aria-hidden="true">عرض</span></button>
         <figcaption><span class="num">01</span><span class="reel__t"><b>نظام إدارة الأعمال</b><span>كل عمليات شركتك في مكان واحد: حسابات ومبيعات ومشتريات ومخازن وموارد بشرية وتصنيع، مع تطوير خاص لنشاطك.</span><a href="services/erp/">تفاصيل الخدمة</a></span></figcaption></figure></li><li class="reel__card"><figure>
-        <button type="button" class="reel__open" data-view="1" aria-label="عرض أتمتة التسويق بحجم كبير"><div class="reel__media has-loop"><picture><source type="image/webp" srcset="media/stills/mkt-960.webp 960w, media/stills/mkt-1600.webp 1600w" sizes="(max-width: 820px) 84vw, 44vw"><img src="media/stills/mkt.jpg" alt="أتمتة التسويق: محتوى تسويقي يمر عبر بوابة موافقة قبل وصوله إلى المنصات" width="1600" height="900" loading="lazy" decoding="async"></picture><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="media/loop-mkt.mp4"></video></div><span class="reel__zoom" aria-hidden="true">عرض</span></button>
+        <button type="button" class="reel__open" data-view="1" aria-label="عرض أتمتة التسويق بحجم كبير"><div class="reel__media has-loop"><picture><source type="image/webp" srcset="media/stills/mkt-960.webp 960w, media/stills/mkt-1600.webp 1600w" sizes="(max-width: 820px) 84vw, 44vw"><img src="media/stills/mkt.jpg" alt="أتمتة التسويق: منشورات عليها علامة الموافقة تظهر على شاشة هاتف، وبجانبها ختم وبوابة" width="1600" height="900" loading="lazy" decoding="async"></picture><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="media/loop-mkt.mp4"></video></div><span class="reel__zoom" aria-hidden="true">عرض</span></button>
         <figcaption><span class="num">02</span><span class="reel__t"><b>أتمتة التسويق</b><span>حضور منتظم على المنصات بلا مجهود يومي منك. نجهز المنشورات والفيديوهات وننشرها على منصاتك حسب باقتك، ويبقى القرار النهائي لك.</span><a href="services/marketing-automation/">تفاصيل الخدمة</a></span></figcaption></figure></li><li class="reel__card"><figure>
-        <button type="button" class="reel__open" data-view="2" aria-label="عرض خدمة العملاء بالذكاء الاصطناعي بحجم كبير"><div class="reel__media has-loop"><picture><source type="image/webp" srcset="media/stills/ai-960.webp 960w, media/stills/ai-1600.webp 1600w" sizes="(max-width: 820px) 84vw, 44vw"><img src="media/stills/ai.jpg" alt="خدمة العملاء بالذكاء الاصطناعي: قنوات تواصل متعددة تلتقي في مساعد ذكي، مع مسار منفصل لموافقة بشرية" width="1600" height="900" loading="lazy" decoding="async"></picture><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="media/loop-ai.mp4"></video></div><span class="reel__zoom" aria-hidden="true">عرض</span></button>
+        <button type="button" class="reel__open" data-view="2" aria-label="عرض خدمة العملاء بالذكاء الاصطناعي بحجم كبير"><div class="reel__media has-loop"><picture><source type="image/webp" srcset="media/stills/ai-960.webp 960w, media/stills/ai-1600.webp 1600w" sizes="(max-width: 820px) 84vw, 44vw"><img src="media/stills/ai.jpg" alt="خدمة العملاء بالذكاء الاصطناعي: مساعد ذكي مبتسم داخل ساعة مضيئة ليلًا يرد على أسئلة العملاء، وسؤال الخصم يذهب إلى شخص" width="1600" height="900" loading="lazy" decoding="async"></picture><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="media/loop-ai.mp4"></video></div><span class="reel__zoom" aria-hidden="true">عرض</span></button>
         <figcaption><span class="num">03</span><span class="reel__t"><b>خدمة العملاء بالذكاء الاصطناعي</b><span>رد فوري في أي وقت، بلسان شركتك. يجيب بسياساتك وأسعارك، ويجهّز عروض الأسعار والفواتير من نظام الإدارة.</span><a href="services/ai-customer-service/">تفاصيل الخدمة</a></span></figcaption></figure></li><li class="reel__card"><figure>
-        <button type="button" class="reel__open" data-view="3" aria-label="عرض تصميم المواقع بحجم كبير"><div class="reel__media has-loop"><picture><source type="image/webp" srcset="media/stills/web-960.webp 960w, media/stills/web-1600.webp 1600w" sizes="(max-width: 820px) 84vw, 44vw"><img src="media/stills/web.jpg" alt="تصميم المواقع: ثلاث واجهات مواقع: صفحة تعريفية وموقع شركة ومتجر إلكتروني" width="1600" height="900" loading="lazy" decoding="async"></picture><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="media/loop-web.mp4"></video></div><span class="reel__zoom" aria-hidden="true">عرض</span></button>
+        <button type="button" class="reel__open" data-view="3" aria-label="عرض تصميم المواقع بحجم كبير"><div class="reel__media has-loop"><picture><source type="image/webp" srcset="media/stills/web-960.webp 960w, media/stills/web-1600.webp 1600w" sizes="(max-width: 820px) 84vw, 44vw"><img src="media/stills/web.jpg" alt="تصميم المواقع: موقع شركة على شاشة كبيرة ونسخته على الهاتف" width="1600" height="900" loading="lazy" decoding="async"></picture><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="media/loop-web.mp4"></video></div><span class="reel__zoom" aria-hidden="true">عرض</span></button>
         <figcaption><span class="num">04</span><span class="reel__t"><b>تصميم المواقع</b><span>واجهة شركتك أمام العملاء على الإنترنت: موقع يعبّر عن نشاطك، ويعمل بوضوح على الهاتف وعلى الكمبيوتر، ويسهّل على عميلك أن يتواصل معك.</span><a href="services/web-design/">تفاصيل الخدمة</a></span></figcaption></figure></li><li class="reel__card"><figure>
-        <button type="button" class="reel__open" data-view="4" aria-label="عرض التخزين السحابي المشترك بحجم كبير"><div class="reel__media has-loop"><picture><source type="image/webp" srcset="media/stills/sto-960.webp 960w, media/stills/sto-1600.webp 1600w" sizes="(max-width: 820px) 84vw, 44vw"><img src="media/stills/sto.jpg" alt="التخزين السحابي المشترك: ملفات منظمة بصلاحيات حول خادم العميل مع نسخة احتياطية" width="1600" height="900" loading="lazy" decoding="async"></picture><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="media/loop-sto.mp4"></video></div><span class="reel__zoom" aria-hidden="true">عرض</span></button>
+        <button type="button" class="reel__open" data-view="4" aria-label="عرض التخزين السحابي المشترك بحجم كبير"><div class="reel__media has-loop"><picture><source type="image/webp" srcset="media/stills/sto-960.webp 960w, media/stills/sto-1600.webp 1600w" sizes="(max-width: 820px) 84vw, 44vw"><img src="media/stills/sto.jpg" alt="التخزين السحابي المشترك: ملفات ملونة تدخل خزانة بباب مفتوح وتترتب على رفوفها" width="1600" height="900" loading="lazy" decoding="async"></picture><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="media/loop-sto.mp4"></video></div><span class="reel__zoom" aria-hidden="true">عرض</span></button>
         <figcaption><span class="num">05</span><span class="reel__t"><b>التخزين السحابي المشترك</b><span>ملفاتك على خادمك أنت: مساحة مشتركة لفريقك لحفظ الملفات ومشاركتها بصلاحيات منظمة.</span><a href="services/cloud-storage/">تفاصيل الخدمة</a></span></figcaption></figure></li><li class="reel__card"><figure>
-        <button type="button" class="reel__open" data-view="5" aria-label="عرض منصة محادثات العملاء الموحدة بحجم كبير"><div class="reel__media has-loop"><picture><source type="image/webp" srcset="media/stills/inb-960.webp 960w, media/stills/inb-1600.webp 1600w" sizes="(max-width: 820px) 84vw, 44vw"><img src="media/stills/inb.jpg" alt="منصة محادثات العملاء الموحدة: رسائل من عدة قنوات تصب في صندوق واحد يوزعها على الفريق" width="1600" height="900" loading="lazy" decoding="async"></picture><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="media/loop-inb.mp4"></video></div><span class="reel__zoom" aria-hidden="true">عرض</span></button>
+        <button type="button" class="reel__open" data-view="5" aria-label="عرض منصة محادثات العملاء الموحدة بحجم كبير"><div class="reel__media has-loop"><picture><source type="image/webp" srcset="media/stills/inb-960.webp 960w, media/stills/inb-1600.webp 1600w" sizes="(max-width: 820px) 84vw, 44vw"><img src="media/stills/inb.jpg" alt="منصة محادثات العملاء الموحدة: رسائل من واتساب وفيسبوك وإنستجرام والبريد والموقع تتجمع في صندوق واحد، وأفراد الفريق يردون" width="1600" height="900" loading="lazy" decoding="async"></picture><video class="loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="media/loop-inb.mp4"></video></div><span class="reel__zoom" aria-hidden="true">عرض</span></button>
         <figcaption><span class="num">06</span><span class="reel__t"><b>منصة محادثات العملاء الموحدة</b><span>كل محادثات عملائك في صندوق واحد: رسائل واتساب وفيسبوك وإنستجرام والبريد وموقعك في مكان واحد، يرد عليها فريقك معًا.</span><a href="services/customer-conversations/">تفاصيل الخدمة</a></span></figcaption></figure></li>
     </ol>
     <dialog class="viewer" id="viewer" aria-label="عرض الخدمات">
@@ -263,6 +261,6 @@
     <p>© <span id="year">2026</span> ENSALA إنسالة. جميع الحقوق محفوظة.</p>
   </div>
 </footer>
-<script src="js/site.js?v=mxt0pvjm" defer></script>
+<script src="js/site.js?v=mxt7ebv3" defer></script>
 </body>
 </html>
